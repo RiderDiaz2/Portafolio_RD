@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Diaz — Junior Full Stack Developer & DevOps Trainee</title>
+  <meta name="description"
+    content="Portafolio de Rider Diaz. Desarrollo Full Stack Junior, entornos Linux/Docker y flujos de trabajo potenciados con IA." />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rider Diaz — Junior Full Stack Developer &amp; DevOps Trainee" />
+  <meta property="og:description"
+    content="Portafolio técnico de Rider Diaz: aplicaciones web Full Stack, entornos Linux/Docker y flujos asistidos por IA." />
+  <meta property="og:image" content="assets/img/foto_rider_diaz.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/img/foto_rider_diaz.png" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#111115',
+            surfaceHover: '#16161C',
+            ink: '#F4F4F6',
+            muted: '#9CA3AF',
+            emeraldAccent: '#10B981',
+            amberAccent: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
+
+  <!-- Barra de navegación -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0A0A0C]/80 backdrop-blur-md border-b border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group" aria-label="Rider Diaz - Inicio">
+        <span
+          class="relative w-9 h-9 rounded-xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-center group-hover:border-emerald-400/50 group-hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.45)] transition-all duration-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="rd-logo-emerald" x1="14" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34D399" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+            <!-- Monograma geométrico R -->
+            <path d="M4.2 18.5V5.5H7.8A3 3 0 0 1 7.8 11.5H4.2M7.6 11.5L11 18.5"
+                  stroke="#F4F4F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Monograma geométrico D -->
+            <path d="M13.6 5.5H15.3A4.5 6.5 0 0 1 15.3 18.5H13.6Z"
+                  stroke="url(#rd-logo-emerald)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="text-sm font-bold tracking-tight text-ink group-hover:text-white transition-colors hidden sm:inline">Rider Diaz</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="#proyectos" class="hover:text-ink transition-colors">Proyectos</a>
+        <a href="#stack" class="hover:text-ink transition-colors">Stack &amp; IA</a>
+        <a href="#trayectoria" class="hover:text-ink transition-colors">Trayectoria</a>
+        <a href="#contacto" class="hover:text-ink transition-colors">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="assets/docs/CV_Rider_Diaz_FullStack_DevOps.pdf" download="CV_Rider_Diaz.pdf"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono text-muted hover:text-ink bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-all">
+          Descargar CV ↓
+        </a>
+        <a href="#contacto"
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold bg-ink text-obsidian hover:bg-white transition-all">
+          Contactar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section con Canvas 3D -->
+  <section id="inicio" class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+    <div id="hero-canvas-container" class="opacity-85"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0C]/40 to-[#0A0A0C]">
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-3xl">
+        <div
+          class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 mb-7">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="font-mono text-xs text-muted">Disponible para oportunidades remotas y proyectos</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-emerald-400 mb-3">
+          Junior Full Stack Developer &amp; DevOps Trainee
+        </p>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.1] mb-6">
+          Construyo aplicaciones web funcionales con <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-400">criterio
+            técnico</span> y desarrollo asistido por IA.
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-9">
+          Desarrollo interfaces responsivas, lógica de servidor y bases de datos integrando herramientas de inteligencia
+          artificial (<span class="text-ink font-medium">Antigravity, Cursor, Gemini, Copilot y Claude</span>) para
+          prototipar, depurar y desplegar más rápido, respaldado por experiencia real en infraestructura técnica y
+          monitoreo operativo.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#proyectos"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/10">
+            Ver Proyectos
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          <a href="https://github.com/RiderDiaz2" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-medium text-ink bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                clip-rule="evenodd" />
+            </svg>
+            GitHub
+          </a>
+
+          <a href="https://www.linkedin.com/in/rider-diaz-21a293371/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-muted hover:text-ink transition-colors">
+            LinkedIn ↗
+          </a>
+        </div>
+
+        <div class="mt-14 pt-6 border-t border-white/[0.07] grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <p class="font-mono text-xs text-muted">Ubicación</p>
+            <p class="text-sm font-semibold text-ink mt-1">Aragua, Venezuela</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-muted">Enfoque</p>
+            <p class="text-sm font-semibold text-ink mt-1">Full Stack &amp; DevOps</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-muted">Flujo de Trabajo</p>
+            <p class="text-sm font-semibold text-ink mt-1">IA + Código Limpio</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-muted">Despliegues</p>
+            <p class="text-sm font-semibold text-ink mt-1">Vercel · GitHub · Linux</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Proyectos -->
+  <section id="proyectos" class="py-24 border-t border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">01 / Portafolio Técnico</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Proyectos Destacados</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Aplicaciones web desarrolladas para resolver necesidades reales de negocios, registros técnicos en campo y
+          gestión comercial.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <!-- Proyecto 1: PanaBurger -->
+        <article
+          class="tilt-card reveal group relative rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-emerald-500/40 p-7 transition-colors duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="tilt-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                Menú Digital &amp; Pedidos QR
+              </span>
+              <span class="font-mono text-xs text-muted">San Mateo, Aragua</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-emerald-300 transition-colors">
+              PanaBurger · Desarrollador Web
+            </h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Catálogo interactivo y flujo de pedidos por código QR para negocio gastronómico. Interfaz en modo oscuro
+              pensada para carga ágil desde el teléfono en mesa, filtrado por categorías (Hamburguesas, Perros
+              Calientes, Almuerzos, Heladería, Bebidas), tarjetas con precios, calificaciones y descripciones, indicador
+              de disponibilidad del local y flujo de pedidos/notificaciones.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Flujo
+                QR</span>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">Modo oscuro · Móvil</span>
+              <div class="flex items-center gap-4">
+                <a href="https://panaburger-menudigital.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+                  Demo ↗
+                </a>
+                <a href="https://github.com/RiderDiaz2/PanaBurger_Menu_Digital/tree/main" target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
+                  GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Multiservicios Eduin Díaz -->
+        <article
+          class="tilt-card reveal group relative rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-emerald-500/40 p-7 transition-colors duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="tilt-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                Registro y Diagnóstico Técnico
+              </span>
+              <span class="font-mono text-xs text-muted">Desplegado en Vercel</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-emerald-300 transition-colors">
+              Multiservicios Eduin Díaz · Desarrollador Web
+            </h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Aplicación web para servicios de refrigeración y climatización. Estructura un formulario claro para datos
+              del cliente y mediciones en campo (voltaje, amperaje, refrigerante, presión PSI, capacitor, sensores de
+              temperatura y protecciones térmicas), optimizada para uso operativo en distintos dispositivos.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Web
+                App</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Diagnóstico
+                Técnico</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Vercel</span>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">Web App · Campo</span>
+              <div class="flex items-center gap-4">
+                <a href="https://multiserviceapp.vercel.app" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+                  Demo ↗
+                </a>
+                <a href="https://github.com/RiderDiaz2/Multiservicios_App.ED" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
+                  GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: MAX TOOLS -->
+        <article
+          class="tilt-card reveal group relative rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-emerald-500/40 p-7 transition-colors duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="tilt-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/[0.05] text-zinc-300 border border-white/10">
+                E-Commerce Ferretería
+              </span>
+              <span class="font-mono text-xs text-muted">Full Stack</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-emerald-300 transition-colors">
+              MAX TOOLS · Desarrollador Full Stack
+            </h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Plataforma e-commerce en modo oscuro orientada a la venta de herramientas eléctricas y equipos de
+              ferretería. Implementación de interfaz responsiva para consulta fluida desde móvil y escritorio, junto con
+              lógica de servidor y base de datos para consultas de productos e inventario.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Frontend</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Backend
+                &amp; DB</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Responsive
+                UI</span>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">Full Stack · Catálogo</span>
+              <div class="flex items-center gap-4">
+                <a href="https://max-tools-proyect-backend.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+                  Demo ↗
+                </a>
+                <a href="https://github.com/RiderDiaz2/Max_tools_Proyect" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
+                  GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 4: PharmaDev -->
+        <article
+          class="tilt-card reveal group relative rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-emerald-500/40 p-7 transition-colors duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="tilt-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/[0.05] text-zinc-300 border border-white/10">
+                Gestión Farmacéutica
+              </span>
+              <span class="font-mono text-xs text-muted">Proyecto Grupal</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-emerald-300 transition-colors">
+              PharmaDev · Desarrollador Frontend
+            </h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Plataforma web colaborativa desarrollada bajo flujos de trabajo con Git y Pull Requests. Responsable de la
+              arquitectura visual y el desarrollo responsivo de las vistas de inicio de sesión, gestión de perfil de
+              usuario y módulos de soporte conectados con los servicios del backend.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">UI
+                / Frontend</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Git
+                &amp; Pull Request</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Integración
+                API</span>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">Proyecto Grupal</span>
+              <div class="flex items-center gap-4">
+                <a href="https://www.youtube.com/watch?v=XW8j0Cyg_Eg&t=2s" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+                  Demo ↗
+                </a>
+                <a href="assets/img/repositorios_pharmadev.jpeg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
+                  GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 5: PanaBurger (Comanda mesoneras + Bot de Telegram) -->
+        <article
+          class="tilt-card reveal group relative rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-emerald-500/40 p-7 transition-colors duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="tilt-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                Comandas &amp; Bot Telegram
+              </span>
+              <span class="font-mono text-xs text-muted">Desplegado en Vercel</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-emerald-300 transition-colors">
+              PanaBurger · Sistema de Órdenes y Notificación
+            </h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Aplicación web en desarrollo para toma de pedidos en salón y mesa, catálogo visual con categorías
+              (hamburguesas, perros calientes, almuerzos, heladería y bebidas), selección de mesa y envío de la orden
+              con toda la descripción del cliente hacia un bot de Telegram.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5
+                / CSS3</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Bot
+                Telegram</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">En
+                ajuste</span>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">Comandas · En evolución</span>
+              <div class="flex items-center gap-4 shrink-0">
+                <a href="https://panaburgerstw-bot.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap">
+                  Demo ↗
+                </a>
+                <a href="https://github.com/RiderDiaz2/PanaBurger_STW-Bot" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors whitespace-nowrap">
+                  GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 6: Landing Page Instituto Educativo -->
+        <article
+          class="tilt-card reveal group relative rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-emerald-500/40 p-7 transition-colors duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="tilt-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                Landing Page Institucional
+              </span>
+              <span class="font-mono text-xs text-muted">Desplegado en Vercel</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-emerald-300 transition-colors">
+              Landing Page Instituto Educativo · Desarrollador Web
+            </h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Sitio informativo y de captación diseñado para presentar oferta académica, propuesta institucional y
+              canales de contacto directo con estructura clara y adaptable a móviles y escritorio.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">HTML5</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">CSS3</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">JavaScript</span>
+              <span
+                class="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">Diseño
+                Responsivo</span>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">Web Institucional · Online</span>
+              <div class="flex items-center gap-4 shrink-0">
+                <a href="https://ladingpagestm.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap">
+                  Demo ↗
+                </a>
+                <a href="https://github.com/RiderDiaz2/Lading_page_STM" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors whitespace-nowrap">
+                  GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Stack & Flujo con IA -->
+  <section id="stack" class="py-24 border-t border-white/[0.07] bg-[#0D0D10]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">02 / Capacidades Técnicas</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Stack Tecnológico &amp; Flujo con IA</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Base técnica en desarrollo web, bases de datos y entornos Linux, potenciada por herramientas modernas de
+          inteligencia artificial.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="reveal rounded-2xl bg-[#111115] border border-white/[0.08] p-6">
+          <p class="font-mono text-xs text-emerald-400 mb-3">01 · Frontend</p>
+          <h3 class="text-base font-bold text-ink mb-4">Interfaces Web &amp; Diseño Responsivo</h3>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">HTML5</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">CSS3</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">JavaScript</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Responsive
+              Design</span>
+          </div>
+        </div>
+
+        <div class="reveal rounded-2xl bg-[#111115] border border-white/[0.08] p-6">
+          <p class="font-mono text-xs text-emerald-400 mb-3">02 · Backend &amp; Datos</p>
+          <h3 class="text-base font-bold text-ink mb-4">Lógica de Servidor y Persistencia</h3>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Node.js</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Python</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Supabase</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">PostgreSQL
+              / SQL</span>
+          </div>
+        </div>
+
+        <div class="reveal rounded-2xl bg-[#111115] border border-white/[0.08] p-6">
+          <p class="font-mono text-xs text-emerald-400 mb-3">03 · DevOps &amp; Sistemas</p>
+          <h3 class="text-base font-bold text-ink mb-4">Entornos, Contenedores y Control de Versiones</h3>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Docker</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Linux
+              / Debian</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">WSL</span>
+            <span
+              class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-ink">Git
+              &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div
+          class="reveal md:col-span-2 lg:col-span-3 rounded-2xl bg-gradient-to-br from-[#131518] to-[#111115] border border-emerald-500/25 p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 mb-2">
+                <span>04 · Flujo de Ingeniería Asistido por IA</span>
+              </div>
+              <h3 class="text-xl font-bold text-ink mb-2">Productividad real combinando criterio técnico + IA</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Uso entornos y modelos de inteligencia artificial en el ciclo diario de desarrollo para estructurar
+                componentes, acelerar el prototipado, analizar errores y automatizar tareas repetitivas, manteniendo
+                siempre revisión manual, pruebas funcionales y control sobre la arquitectura final.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 lg:max-w-md lg:justify-end">
+              <span
+                class="font-mono text-xs px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Antigravity</span>
+              <span
+                class="font-mono text-xs px-3.5 py-2 rounded-xl bg-white/[0.04] text-ink border border-white/10">Cursor</span>
+              <span
+                class="font-mono text-xs px-3.5 py-2 rounded-xl bg-white/[0.04] text-ink border border-white/10">Claude</span>
+              <span
+                class="font-mono text-xs px-3.5 py-2 rounded-xl bg-white/[0.04] text-ink border border-white/10">Gemini</span>
+              <span
+                class="font-mono text-xs px-3.5 py-2 rounded-xl bg-white/[0.04] text-ink border border-white/10">GitHub
+                Copilot</span>
+              <span
+                class="font-mono text-xs px-3.5 py-2 rounded-xl bg-white/[0.04] text-muted border border-white/10">Prompt
+                Engineering</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Trayectoria y Certificaciones -->
+  <section id="trayectoria" class="py-24 border-t border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-14 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">03 / Recorrido</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Experiencia Operativa &amp; Formación</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+        <!-- Columna Experiencia -->
+        <div class="reveal">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-6">Experiencia Laboral</h3>
+          <div class="relative pl-6 border-l border-white/10 space-y-8">
+
+            <div class="relative">
+              <span
+                class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-[#0A0A0C]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h4 class="text-base font-bold text-ink">Operador de Cámaras de Seguridad (CECOM)</h4>
+                <span class="font-mono text-xs text-emerald-400">2 meses</span>
+              </div>
+              <p class="text-xs font-mono text-muted mb-3">Forum Super Mayoristas</p>
+              <p class="text-sm text-muted leading-relaxed">
+                Monitoreo continuo de sistemas CCTV en central de operaciones, detección temprana de incidencias,
+                coordinación con personal en piso, respaldo de grabaciones y reportes operativos diarios.
+              </p>
+            </div>
+
+            <div class="relative">
+              <span
+                class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-500 ring-4 ring-[#0A0A0C]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h4 class="text-base font-bold text-ink">Instalador de Cámaras de Seguridad (CCTV)</h4>
+                <span class="font-mono text-xs text-muted">1 año</span>
+              </div>
+              <p class="text-xs font-mono text-muted mb-3">Independiente / Multiservicios Eduin Díaz</p>
+              <p class="text-sm text-muted leading-relaxed">
+                Instalación y cableado estructurado de cámaras analógicas e IP, configuración de grabadores DVR/NVR,
+                acceso remoto desde dispositivos móviles y diagnóstico técnico en sitio.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Columna Certificaciones -->
+        <div class="reveal">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-6">Cursos y Certificaciones</h3>
+          <div class="rounded-2xl bg-[#111115] border border-white/[0.08] p-6 space-y-4">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.06]">
+              <div>
+                <h4 class="text-sm font-bold text-ink">Fullstack Developer (Básico, Intermedio y Avanzado)</h4>
+                <p class="text-xs text-muted mt-0.5">Desarrollo web integral frontend y backend</p>
+              </div>
+              <span class="font-mono text-xs text-emerald-400 shrink-0">Oplesk</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.06]">
+              <div>
+                <h4 class="text-sm font-bold text-ink">Docker &amp; Administración Linux X Debian</h4>
+                <p class="text-xs text-muted mt-0.5">Contenedores, terminal, servidores y entorno Linux</p>
+              </div>
+              <span class="font-mono text-xs text-emerald-400 shrink-0">Oplesk</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.06]">
+              <div>
+                <h4 class="text-sm font-bold text-ink">Git, Pull Request &amp; HTML5 / CSS3</h4>
+                <p class="text-xs text-muted mt-0.5">Flujos colaborativos y maquetación web moderna</p>
+              </div>
+              <span class="font-mono text-xs text-emerald-400 shrink-0">Oplesk</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-ink">Formación en Inglés Técnico y Comunicativo</h4>
+                <p class="text-xs text-muted mt-0.5">Lectura de documentación y comunicación profesional</p>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">Oplesk · Inst. Nacional</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Contacto -->
+  <footer id="contacto" class="py-24 border-t border-white/[0.07] bg-[#0D0D10]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="reveal relative overflow-hidden rounded-3xl bg-[#111115] border border-white/[0.08] p-8 sm:p-12">
+        <!-- Acento radial sutil -->
+        <div
+          class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/[0.07] blur-3xl">
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Columna izquierda: Propuesta y disponibilidad -->
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-3">04 / Contacto</p>
+
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-[1.15] mb-4">
+              ¿Construimos algo sólido juntos?
+            </h2>
+
+            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+              Abierto a incorporarme a equipos de ingeniería como <span class="text-ink font-medium">Junior Full Stack
+                Developer</span> o <span class="text-ink font-medium">DevOps Trainee</span>, así como al desarrollo de
+              aplicaciones web a medida con foco en rendimiento, mantenibilidad y despliegue continuo.
+            </p>
+          </div>
+
+          <!-- Columna derecha: Panel de canales directos -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#0A0A0C]/80 border border-white/[0.08] p-5 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+                <span class="font-mono text-xs text-muted">Canales directos</span>
+                <span class="font-mono text-[11px] text-emerald-400 break-all">rideralbertodiaz1210@gmail.com</span>
+              </div>
+
+              <!-- Acción principal: Enviar o copiar correo -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-1">
+                <a href="mailto:rideralbertodiaz1210@gmail.com?subject=Contacto%20Profesional%20-%20Portafolio"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/10 whitespace-nowrap">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  Enviar correo
+                </a>
+
+                <button id="copy-email-btn" type="button"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-ink bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all cursor-pointer whitespace-nowrap">
+                  <svg class="w-4 h-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span id="copy-email-text">Copiar correo</span>
+                </button>
+              </div>
+
+              <!-- Enlaces secundarios estructurados -->
+              <div class="space-y-2 pt-1">
+                <a href="https://www.linkedin.com/in/rider-diaz-21a293371/" target="_blank" rel="noopener noreferrer"
+                  class="group flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/15 transition-all">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted group-hover:text-ink transition-colors">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-sm font-medium text-ink">LinkedIn</p>
+                      <p class="font-mono text-[11px] text-muted">Perfil profesional y experiencia</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-emerald-400 transition-colors">↗</span>
+                </a>
+
+                <a href="https://wa.me/584124618966" target="_blank" rel="noopener noreferrer"
+                  class="group flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/15 transition-all">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted group-hover:text-emerald-400 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-sm font-medium text-ink">WhatsApp Directo</p>
+                      <p class="font-mono text-[11px] text-muted">+58 412-4618966</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-emerald-400 transition-colors">↗</span>
+                </a>
+
+                <a href="assets/docs/CV_Rider_Diaz_FullStack_DevOps.pdf" download="CV_Rider_Diaz.pdf"
+                  class="group flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/15 transition-all">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted group-hover:text-ink transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-sm font-medium text-ink">Currículum Vitae (PDF)</p>
+                      <p class="font-mono text-[11px] text-muted">Full Stack &amp; DevOps Trainee</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-muted group-hover:text-emerald-400 transition-colors">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra inferior del footer -->
+      <div
+        class="mt-10 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+        <p>© 2026 Rider Diaz · Full Stack &amp; DevOps</p>
+        <div class="flex flex-wrap items-center justify-center gap-6">
+          <a href="#inicio" class="hover:text-ink transition-colors">Inicio</a>
+          <a href="#proyectos" class="hover:text-ink transition-colors">Proyectos</a>
+          <a href="https://github.com/RiderDiaz2" target="_blank" rel="noopener noreferrer"
+            class="hover:text-ink transition-colors">GitHub</a>
+          <a href="https://www.linkedin.com/in/rider-diaz-21a293371/" target="_blank" rel="noopener noreferrer"
+            class="hover:text-ink transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js CDN + Scripts propios -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
