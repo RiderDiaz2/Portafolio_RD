@@ -39,13 +39,17 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
 const copyBtn = document.getElementById('copy-email-btn');
 const copyText = document.getElementById('copy-email-text');
 if (copyBtn && copyText) {
+  let resetTimer = null;
   copyBtn.addEventListener('click', async () => {
     const email = 'rideralbertodiaz1210@gmail.com';
+    const dict = window.PORTFOLIO_I18N ? window.PORTFOLIO_I18N.getCurrentDict() : null;
     try {
       await navigator.clipboard.writeText(email);
-      copyText.textContent = '¡Copiado! ✓';
-      setTimeout(() => {
-        copyText.textContent = 'Copiar correo';
+      copyText.textContent = dict ? dict.copy_copied : '¡Copiado! ✓';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        const latestDict = window.PORTFOLIO_I18N ? window.PORTFOLIO_I18N.getCurrentDict() : null;
+        copyText.textContent = latestDict ? latestDict.copy_email : 'Copiar correo';
       }, 2400);
     } catch {
       window.location.href = `mailto:${email}`;
